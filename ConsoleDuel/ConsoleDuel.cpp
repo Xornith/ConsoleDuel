@@ -3,10 +3,7 @@
 
 int main() {
 
-	std::cout << "**************************" << std::endl;
-	std::cout << "*Welcome to Console Duel!*" << std::endl;
-	std::cout << "**************************\n" << std::endl;
-
+	
 	std::string fighterName = "JAY";
 
 	int playerHealth = 100;
@@ -18,16 +15,21 @@ int main() {
     constexpr float playerHealthMax = 100.0f;
 
 	float playerStamina = 100.0f;
-	
 
 	std::string enemyName = "Hemithy";
 
-	int enemyHealth = 100;
+	float enemyHealth = 100.0f;
 	
 	constexpr float enemyHealthMax = 120.0f;  
 	constexpr int enemyStrikeDamage = 15;
 
 	int roundSeconds{ 95 };
+
+	std::cout << "**************************" << std::endl;
+	std::cout << "*Welcome to Console Duel!*" << std::endl;
+	std::cout << "**************************\n" << std::endl;
+
+	std::cout << std::boolalpha;
 	
 	
 	std::cout << "\n" << fighterName << std::endl; // Display the player's name
@@ -76,7 +78,16 @@ int main() {
 	std::cout << "*Round Report*" << std::endl;
 	std::cout << "**************" << std::endl;
 
-	
+	bool isPlayerKnockedOut{ playerHealth <= 0 };
+	bool isEnemyKnockedOut{ enemyHealth <= 0 };
+	bool canPlayerDodge{ playerStamina >= playerDodgeCost };
+	bool isEnemyLowHealth{ enemyHealth <= enemyHealthMax * 0.25f };
+	bool isComboFinisherReady{ playerCombo % 3 == 0 };
+	bool AreFightersOnEqualHealth{ playerHealth == enemyHealth};
+
+	std::cout << "**********" << std::endl;
+	std::cout << "* STATUS *" << std::endl;
+	std::cout << "**********" << std::endl;
 
 	std::cout << "\n" << fighterName << " = " << playerHealth / playerHealthMax * 100 << "% Health" << std::endl; // Display the player's health percentage
 
@@ -87,6 +98,18 @@ int main() {
 	std::cout << "\n" << enemyName << " = " << enemyHealth / enemyHealthMax * 100 << "% Health" << std::endl; // Display the enemy's health percentage
 
 	std::cout << "\n" << roundSeconds / 60 << " Minutes and " << roundSeconds % 60 << " Seconds have passed " << std::endl;// Display the time passed in minutes and seconds
+
+	std::cout << "\n" << fighterName << " Knocked Out: " << isPlayerKnockedOut << std::endl;
+
+	std::cout << "\n" << enemyName << " Knocked Out: " << isEnemyKnockedOut << std::endl;
+
+	std::cout << "\n" << "Can " << fighterName << " Dodge: " << canPlayerDodge << std::endl;
+
+	std::cout << "\n" << "Is Enemy Health Low: " << isEnemyLowHealth << std::endl;
+
+	std::cout << "\n" << "Can the player use his combo finnisher: " << isComboFinisherReady << std::endl;
+
+	std::cout << "\n" << "Are fighters on equal health: " << AreFightersOnEqualHealth << std::endl;
 
 	return 0;
 }
